@@ -1,6 +1,5 @@
 // src/components/AboutMe.tsx
 import React from "react";
-import RishabhImg from "./Rishabh.webp";
 import { HTB_PROFILE_URL, THM_PROFILE_URL } from "@/lib/profiles";
 
 export default function AboutMe() {
@@ -124,8 +123,10 @@ export default function AboutMe() {
         <div className="md:w-1/3 w-full flex justify-center">
           <figure className="overflow-hidden rounded-xl shadow-lg border border-gray-700 w-full max-w-sm">
             <img
-              src={RishabhImg}
-              alt="Rishabh Arora standing outdoors"
+              src="/rishabh-arora.webp"
+              alt="Rishabh Arora, cyber security specialist, on a hillside above a lake"
+              width={900}
+              height={1200}
               className="w-full h-[500px] object-cover object-center"
               loading="lazy"
             />

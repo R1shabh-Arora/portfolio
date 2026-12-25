@@ -15,6 +15,7 @@ export interface ProjectCardProps {
   description?: string;
   longDescription?: string;
   image?: string;
+  imageAlt?: string; // describes what the image shows; falls back to title
   images?: string[]; // screenshots for modal
   tags?: string[];
   role?: string;
@@ -35,6 +36,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   description = "A hacker-inspired project with secure authentication and data visualization",
   longDescription = "Detailed write-up about the project, technical choices, and outcomes.",
   image = "./covers/defence.svg",
+  imageAlt,
   images = [],
   tags = ["React", "TypeScript", "Node.js"],
   role,
@@ -119,7 +121,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           <div className="relative w-full h-40 overflow-hidden">
             <img
               src={image}
-              alt={title}
+              alt={imageAlt ?? title}
               className="w-full h-full object-cover"
               loading="lazy"
               decoding="async"
@@ -239,7 +241,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                      {/* new — shows full image, preserves aspect ratio, limits height to viewport  */}
                       <img
                         src={image}
-                        alt={`${title} screenshot`}
+                        alt={imageAlt ?? title}
                         className="w-full h-auto max-h-[60vh] object-contain rounded-md"
                         loading="lazy"
                         decoding="async"

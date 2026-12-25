@@ -108,6 +108,8 @@ const Home: React.FC = () => {
                   longDescription:
                     "Developed in collaboration with AWE as part of my final year group project. I conducted the full threat analysis, identifying vulnerabilities such as replay attacks, insider threats, and side-channel risks, and proposed mitigations including timestamped handshakes, secure key storage, and tamper-proof enclosures. I designed and 3D-printed a tamper-proof case in Autodesk Fusion 360, assisted the hardware team with integration, and contributed a personal Raspberry Pi 3 for prototyping. I also authored key sections of the threat analysis and final reports presented to AWE. The deployed prototype featured two live camera nodes and secure data transmission with TLS and digital signatures, resilient against denial-of-service and insider attacks.",
                   image: "./CCTV.jpeg",
+                  imageAlt:
+                    "Raspberry Pi 3 and camera module mounted on the 3D-printed case of a tamper-resistant CCTV prototype",
                   tags: [
                     "Threat Analysis",
                     "TLS",
@@ -134,6 +136,8 @@ const Home: React.FC = () => {
                   longDescription:
                     "Built a home SOC environment to develop and validate detection engineering skills. Deployed Splunk as the SIEM with a Universal Forwarder ingesting Sysmon-instrumented Windows endpoint telemetry. Used a Kali Linux attack node to simulate adversary techniques (credential access, lateral movement, persistence) mapped to MITRE ATT&CK. Wrote SPL detection rules, tuned alert logic to reduce false positives, and documented coverage gaps with remediation notes. The lab replicates real SOC workflows: ingest, parse, correlate, detect, investigate. Used as a continuous test bed for new techniques and detection research.",
                   image: "./covers/soc.svg",
+                  imageAlt:
+                    "Illustration of a SIEM event timeline bar chart with alert spikes in red",
                   tags: ["Splunk", "Sysmon", "Kali Linux", "SIEM", "MITRE ATT&CK", "Detection Engineering", "SPL", "Threat Hunting"],
                   role: "Detection Engineer",
                   date: "2025 – Present",
@@ -147,6 +151,8 @@ const Home: React.FC = () => {
                   longDescription:
                     "This project explores machine-learning based intrusion detection for Mobile Ad-hoc Networks (MANETs). I created NS3 simulations modelling dynamic MANET topologies and greyhole (selective packet-drop) attacks, then mapped simulation outputs to a practical IDS workflow using the UNSW-NB15 dataset. I built data preprocessing pipelines (one-hot encoding, min-max scaling), trained/support-vector-machine classifiers (RBF kernel), and automated per-feature impact analysis to quantify the trade-off between model complexity and detection accuracy. Results highlight a compact feature subset that preserves detection performance while reducing computational cost — a key outcome for resource-constrained MANET deployments (e.g., emergency comms, battlefield networks). The work includes full methodology, scripts for feature extraction/automation, hyperparameter tuning, evaluation (precision/recall/F1), and reproducible report artifacts.",
                   image: "./covers/manet.svg",
+                  imageAlt:
+                    "Diagram of a mobile ad-hoc network with one malicious node flagged in red",
                   tags: ["NS3", "SVM", "C++", "Network Simulation", "Feature Engineering", "Python"],
                   role: "Network Simulation & Machine Learning",
                   date: "2024 - 2025",
@@ -169,6 +175,8 @@ const Home: React.FC = () => {
                   longDescription:
                     "Built a professional-grade software tool in JavaFX to support airport staff in safely re-declaring runways after obstacles or maintenance events. Our Agile team delivered 23 user stories across multiple sprints, producing a sleek, functional tool praised as 'professional' by supervisors. I contributed to both design and implementation — developing secure XML serialization with AES encryption, debugging complex JavaFX UI components, and ensuring the system packaged as a cross-platform JAR. I also participated in Agile ceremonies (Planning Poker, sprint reviews, burndown tracking) and produced design artifacts (UML, Figma mockups) to support collaboration. The final product can model airports, runways, and obstacles, run recalculations instantly, and provide safety-critical outputs emulating real aviation operations.",
                   image: "./runway.png",
+                  imageAlt:
+                    "Runway re-declaration tool showing a top-down view of runway 30 with TORA, TODA, LDA and ASDA distances",
                   tags: ["Java", "JavaFX", "Agile", "JUnit", "CI/CD", "AES Encryption", "Figma", "LucidChart"],
                   role: "Developer & Agile Team Member",
                   date: "2022 – 2023",
@@ -182,6 +190,8 @@ const Home: React.FC = () => {
                   longDescription:
                     "TetrECS is a performant Java/JavaFX puzzle game I built to demonstrate applied systems and UI engineering: a fast-paced 5×5 block-placement game with score multipliers, level progression, animations, sound, and both local and networked multiplayer support. I implemented core game mechanics (piece generation, rotation, placement validation, horizontal/vertical line-clear detection), a responsive JavaFX UI (custom components, canvas rendering, animated tile clear effects), multimedia (looping background music + sfx), and robust game loop/timers to drive difficulty scaling. For networking, the game integrates a Communicator protocol to request pieces and exchange scores with a multiplayer server and supports an online lobby/leaderboard. The project emphasizes separation of model/view (observable properties/listeners), automated testing-friendly design, and production packaging via Maven/JavaFX. It’s a complete coursework-style product that highlights real-time systems, UI polish, and networked game-state engineering.",
                   image: "./tetrecs.png",
+                  imageAlt:
+                    "TetrECS JavaFX block-placement game with a 5x5 grid, score, lives and incoming pieces",
                   tags: ["Java", "JavaFX", "Game Dev", "Networking", "Animation", "Multimedia"],
                   role: "JavaFX Game Development",
                   date: "2021 - 2022",
@@ -195,6 +205,8 @@ const Home: React.FC = () => {
                   longDescription:
                     "Developed a network traffic analyser deployed on a Raspberry Pi 3 to capture live packets and provide real-time analytics through a web dashboard. Built the capture pipeline using tshark (Wireshark CLI) for packet acquisition, a Python back-end for parsing and statistical analysis, and socket.io with Chart.js for dynamic visualisation. The tool highlights bandwidth usage, protocol distribution, and anomalous flows, making it suitable for security monitoring in constrained environments. I automated deployment with shell scripts, enabling rapid start-up and hands-free operation. This project strengthened my expertise in low-level networking, embedded security appliances, and presenting complex data in accessible visual formats.",
                   image: "./covers/traffic.svg",
+                  imageAlt:
+                    "Illustration of a network traffic graph",
                   tags: ["Networking", "Raspberry Pi", "Python", "tshark", "Socket.io", "Chart.js", "Shell Scripting"],
                   role: "Developer — Network Monitoring Tool",
                   date: "2022",
@@ -208,6 +220,8 @@ const Home: React.FC = () => {
                   longDescription:
                     "Engineered a BadUSB device using the Raspberry Pi Pico and CircuitPython to emulate keyboard input and execute scripted payloads automatically when connected to a host machine. This project replicated 'Rubber Ducky' style USB attacks to highlight the risks of malicious HID devices in penetration testing and red-team scenarios. I created payloads (including a playful 'Windows Chaos' demo) and tested execution of automated keystrokes, application launches, and command sequences. While designed responsibly as a proof-of-concept, the project underscores the importance of endpoint hardening, user awareness, and USB security controls. The implementation deepened my knowledge of hardware exploitation, embedded development, and ethical hacking practices.",
                   image: "./badUSB.jpg",
+                  imageAlt:
+                    "Raspberry Pi board with a USB connector, captioned Bad USB",
                   tags: ["Raspberry Pi Pico", "CircuitPython", "USB HID", "Embedded Systems", "Ethical Hacking", "Red Team"],
                   role: "Developer — Hardware Exploitation PoC",
                   date: "2022",
@@ -221,6 +235,8 @@ const Home: React.FC = () => {
                   longDescription:
                     "Developed PicoPong, a nostalgic Pong clone engineered for the Raspberry Pi Pico with PicoDisplay. Using the PicoGraphics library, I implemented real-time rendering, paddle controls, collision detection, and increasing difficulty mechanics. The game features both multiplayer (1v1) and solo modes with a computer-controlled opponent, showcasing AI behaviour and dynamic ball physics. Designed with smooth animations and responsive button input, PicoPong demonstrates how embedded hardware can deliver polished arcade-style gaming experiences. The project sharpened my skills in embedded Python programming, low-level graphics, real-time systems, and playful user interaction design.",
                   image: "./PicoPong.png",
+                  imageAlt:
+                    "Pong running on a Raspberry Pi Pico with a Pico Display screen",
                   tags: ["Raspberry Pi Pico", "PicoDisplay", "Python", "PicoGraphics", "Embedded Systems", "Game Development"],
                   role: "Developer — Embedded Game Designer",
                   date: "2022",
@@ -234,6 +250,8 @@ const Home: React.FC = () => {
                   longDescription:
                     "Conducted an authorised security assessment of a deliberately vulnerable training application as part of university coursework. The engagement followed OWASP Top 10 techniques to discover and verify a broad range of issues including input validation failures, insecure file handling, improper access controls and information disclosure. For each class of issue I documented the affected area, evidence of impact, and recommended mitigations (eg. input sanitisation and prepared statements, secure file upload handling, robust access control checks, and proper error-handling). The assessment was performed responsibly in the course environment and used to produce targeted remediation advice and testing artefacts for the instructor and team.",
                   image: "./RobTheBank.png",
+                  imageAlt:
+                    "Cartoon pink unicorn sticking its tongue out",
                   tags: ["Web Security", "OWASP Top 10", "Penetration Testing", "Secure Coding", "Responsible Disclosure"],
                   role: "Security Assessor (Coursework)",
                   date: "2023",
@@ -247,6 +265,8 @@ const Home: React.FC = () => {
                   longDescription:
                     "Executed a full digital-forensics case simulation as part of university coursework, managing end-to-end evidence handling and reporting to legal standards. Responsibilities included secured acquisition and indexing of digital exhibits, meticulous contemporaneous note taking, and drafting an expert witness statement that summarises methods, limitations and reasoned opinions for non-technical stakeholders. The exercise prioritised chain of custody, reproducibility and clear communication — skills directly applicable to incident response, DFIR and legal liaison roles.",
                   image: "./Operation_Spoiler.png",
+                  imageAlt:
+                    "Illustration of robots and people in a neon-lit futuristic town",
                   tags: ["Digital Forensics", "Expert Witness", "Chain of Custody", "Evidence Handling", "DFIR", "Report Writing", "HxD", "Ghidra"],
                   role: "Forensic Analyst",
                   date: "2025",
@@ -260,6 +280,8 @@ const Home: React.FC = () => {
                   longDescription:
                     "An applied security research project demonstrating reliable exploit chains (stack-smashing, EIP control, ret2libc), shellcode development, memory forensics with GDB, and assembly-level binary patches to disable/modify runtime checks. Deliverables included reproducible exploit scripts, annotated disassembly, defensive remediation notes, and a professional technical report documenting impact and mitigation strategies. Lab work covered setuid binaries, NX bypasses, pattern-based offset discovery, and secure patch recommendations.",
                   image: "./BufferOverflow.jpeg",
+                  imageAlt:
+                    "Illustration of a lit bomb over terminal output from a buffer overflow exploit",
                   tags: ["Binary Exploitation", "Reverse Engineering", "GDB", "Shellcoding", "ret2libc", "Assembly Patching", "Exploit Development", "Security Remediation"],
                   role: "Reverse Engineer",
                   date: "2025",
@@ -273,6 +295,8 @@ const Home: React.FC = () => {
                   longDescription:
                     "Analysed a malware sample (‘Jackal’) and infected memory dump as part of COMP6236 coursework. Using Volatility, I unpacked the malware in memory, extracted malicious strings and configuration, and identified persistence via Windows registry modifications and mutexes. Recovered and partially decoded 25+ C2 server IPs and paths encoded with Base64/XOR. Detected active network activity on TCP 9090 and NetBIOS/SMB ports, linking to backdoor functionality and potential lateral movement. Documented indicators of compromise (IOC), including User-Agent strings ('The Jackal v4.2001'), registry keys, and suspicious handles. Produced a forensic report covering methodology, evidence, decoded artefacts, and detection recommendations for IDS and SOC teams.",
                   image: "./covers/malware.svg",
+                  imageAlt:
+                    "Illustration of a hex dump with a section highlighted for malware analysis",
                   tags: ["Malware Analysis", "Memory Forensics", "Volatility", "Reverse Engineering", "C2 Analysis", "Registry Forensics", "Incident Response"],
                   role: "Malware Analyst",
                   date: "2025",
