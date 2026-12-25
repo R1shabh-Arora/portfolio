@@ -45,7 +45,8 @@ export default function AboutMe() {
               operational testing. I hold the TryHackMe Jr Penetration Tester
               certification, covering web exploitation, Active Directory,
               privilege escalation, and network pentesting, and I’m currently
-              working the CPTS path on Hack The Box.
+              over 70% of the way through the CPTS path on Hack The Box.
+              I also hold CompTIA Security+ and ISC2 Certified in Cybersecurity.
             </p>
           </div>
 
@@ -73,7 +74,7 @@ export default function AboutMe() {
               engagement & awareness.
             </li>
             <li>
-              <strong>Community:</strong> Active in the UK infosec conference circuit: BSides events, SteelCon, and Infosecurity Europe.
+              <strong>Community:</strong> OWASP Dorset member and BSides volunteer. Won the OWASP London x Security Builders Club CTF in November 2026.
             </li>
           </ul>
 

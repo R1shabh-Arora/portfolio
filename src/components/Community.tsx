@@ -8,6 +8,7 @@ type Event = {
   location: string;
   date: string;
   note: string;
+  badge?: string;
 };
 
 /**
@@ -16,11 +17,44 @@ type Event = {
  */
 const events: Event[] = [
   {
+    id: "bsides-london-2026",
+    name: "Security BSides London",
+    location: "London",
+    date: "Dec 2026",
+    badge: "Volunteer",
+    note: "Joined the Goons, the volunteer crew that runs the event behind the scenes.",
+  },
+  {
+    id: "owasp-dorset-scw-2026",
+    name: "OWASP Dorset Secure Coding Tournament",
+    location: "Bournemouth University",
+    date: "Dec 2026",
+    badge: "3rd place",
+    note: "One-hour Secure Code Warrior tournament: find the flaw in real code and choose the right fix.",
+  },
+  {
+    id: "owasp-london-ctf-2026",
+    name: "OWASP London x Security Builders Club CTF",
+    location: "London",
+    date: "Nov 2026",
+    badge: "Winner",
+    note: "Last one standing, and took home The Web Application Hacker's Handbook.",
+  },
+  {
+    id: "bsides-bournemouth-2026",
+    name: "BSides Bournemouth",
+    location: "Bournemouth",
+    date: "Nov 2026",
+    badge: "Volunteer",
+    note: "Helped run the day alongside security researchers, pen testers and SOC professionals.",
+  },
+  {
     id: "bsides-basingstoke",
     name: "BSides Basingstoke",
     location: "Basingstoke",
     date: "Jul 2026",
-    note: "Community-run security conference on the UK BSides circuit.",
+    badge: "Volunteer",
+    note: "Helped run the day and its workshops, including the Backdoors & Breaches tabletop exercise.",
   },
   {
     id: "steelcon-2026",
@@ -75,8 +109,9 @@ export default function Community() {
           <span className="relative">Community_</span>
         </h2>
         <p className="text-sm text-gray-400 mb-10">
-          Active on the UK infosec conference circuit. The hallway track is where
-          most of the learning happens.
+          OWASP Dorset member and regular BSides volunteer, also on the crews for
+          BSides Cheltenham, BSides Newcastle and CSIDES. The hallway track is
+          where most of the learning happens.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -93,6 +128,11 @@ export default function Community() {
               <div className="flex items-center gap-1.5 text-xs text-red-400/80 mb-3">
                 <MapPin className="h-3 w-3" aria-hidden />
                 <span>{ev.location}</span>
+                {ev.badge && (
+                  <span className="ml-auto rounded border border-red-500/40 bg-red-600/10 px-2 py-0.5 font-mono text-red-300">
+                    {ev.badge}
+                  </span>
+                )}
               </div>
 
               <p className="text-xs text-gray-400 leading-relaxed">{ev.note}</p>

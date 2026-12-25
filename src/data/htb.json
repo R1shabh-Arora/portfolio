@@ -1,0 +1,21 @@
+{
+  "syncedOn": "2026-12-25",
+  "level": 56,
+  "xpCurrent": 76,
+  "xpNext": 1589,
+  "totalXp": 39845,
+  "rank": "Professional",
+  "grade": 3,
+  "streakWeeks": 28,
+  "streakBest": 28,
+  "weeklyXp": 200,
+  "weeklyTarget": 200,
+  "verifiedSkills": [
+    "Python",
+    "Java",
+    "Bash",
+    "SQL Injection"
+  ],
+  "firstWeekStart": "2025-12-29",
+  "weeklyHistory": [ 0, 0, 0, 0, 0, 0, 0, 0, 260, 325, 0, 0, 0, 0, 0, 450, 0, 585, 585, 0, 0, 30, 0, 0, 730, 565, 360, 220, 1080, 2190, 1520, 1175, 1400, 800, 1200, 880, 580, 225, 620, 940, 1175, 4840, 1865, 2025, 1585, 1125, 440, 220, 570, 210, 1115, 360 ]
+}

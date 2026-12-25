@@ -115,7 +115,8 @@ const HeroSection = ({
               <span className="mr-4 whitespace-nowrap">Rishabh Arora –</span>
               <Typewriter
                 phrases={[
-                  "Cyber Enthusiast",
+                  "Offensive Security",
+                  "CTF Player",
                   "Network Nerd",
                   "Workout Warrior",
                   "Big Thinker",

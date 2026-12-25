@@ -2,32 +2,20 @@
 import React from "react";
 import { Flame, ExternalLink } from "lucide-react";
 import { HTB_PROFILE_URL } from "@/lib/profiles";
+import stats from "@/data/htb.json";
+import HtbActivityChart from "./HtbActivityChart";
 
 const PROFILE_URL: string | null = HTB_PROFILE_URL;
 const HANDLE = "MuscularPigeon";
 
 /**
- * HTB progression, synced manually from the profile page.
- *
- * HTB has no public read API for profile stats, so these are hand-updated.
- * Last checked: 2026-09-22.
+ * HTB progression. Numbers live in src/data/htb.json, refreshed daily by
+ * scripts/sync-htb.mjs. verifiedSkills is edited by hand.
  * Mechanics (see help.hackthebox.com "Hack The Box XP System"):
  *   - Rank advances every 15 levels, through 3 Grades (I -> III) per rank.
  *   - XP to next level scales exponentially; there is no level cap.
  *   - A weekly streak increments on >= 200 XP in a Mon 00:00 - Sun 23:59 UTC week.
  */
-const stats = {
-  level: 42,
-  xpCurrent: 703,
-  xpNext: 1024,
-  rank: "Skilled",
-  grade: 3,
-  gradesPerRank: 3,
-  streakWeeks: 14,
-  streakBest: 14,
-  weeklyXp: 200,
-  weeklyTarget: 200,
-};
 
 /** The seven HTB rank tiers, in order. Used to place `stats.rank` in context. */
 const RANKS = [
@@ -39,8 +27,6 @@ const RANKS = [
   "Prodigy",
   "Grandmaster",
 ];
-
-const languages = ["Python", "Java", "Bash"];
 
 const rankIndex = RANKS.indexOf(stats.rank);
 const xpPercent = Math.round((stats.xpCurrent / stats.xpNext) * 100);
@@ -106,7 +92,7 @@ export default function HackTheBox() {
             {/* Level + XP progress */}
             <div className="md:col-span-3">
               <div className="flex items-baseline gap-3 mb-1">
-                <span className="font-mono text-4xl font-bold text-[#9FEF00] leading-none">
+                <span className="whitespace-nowrap font-mono text-4xl font-bold text-[#9FEF00] leading-none">
                   Lvl {stats.level}
                 </span>
                 <span className="font-mono text-sm text-white">
@@ -118,7 +104,8 @@ export default function HackTheBox() {
                 </span>
               </div>
               <p className="font-mono text-xs text-gray-500 mb-4">
-                {stats.xpCurrent} / {stats.xpNext} XP to level {stats.level + 1}
+                {stats.xpCurrent} / {stats.xpNext} XP to level {stats.level + 1} ·{" "}
+                {stats.totalXp.toLocaleString("en-GB")} XP total
               </p>
 
               <div
@@ -183,7 +170,9 @@ export default function HackTheBox() {
                   <span className="text-sm text-gray-500"> wks</span>
                 </p>
                 <p className="font-mono text-[11px] text-gray-600 mt-1">
-                  matches personal best
+                  {stats.streakWeeks >= stats.streakBest
+                    ? "personal best"
+                    : `best: ${stats.streakBest} weeks`}
                 </p>
               </div>
 
@@ -198,16 +187,16 @@ export default function HackTheBox() {
                   </span>
                 </p>
                 <p className="font-mono text-[11px] text-[#9FEF00] mt-1">
-                  target met
+                  {stats.weeklyXp >= stats.weeklyTarget ? "target met" : "in progress"}
                 </p>
               </div>
 
               <div className="col-span-2 rounded border border-red-600/20 bg-black/40 p-4">
                 <p className="font-mono text-xs text-gray-500 mb-2">
-                  Languages used
+                  Verified skills
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {languages.map((lang) => (
+                  {stats.verifiedSkills.map((lang) => (
                     <span
                       key={lang}
                       className="rounded border border-gray-700 px-2 py-0.5 font-mono text-[11px] text-gray-300"
@@ -218,6 +207,22 @@ export default function HackTheBox() {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Weekly activity */}
+          <div className="border-t border-[#9FEF00]/15 p-5 md:p-6">
+            <HtbActivityChart
+              firstWeekStart={stats.firstWeekStart}
+              weeks={stats.weeklyHistory}
+            />
+            <p className="mt-3 font-mono text-[11px] text-gray-500">
+              Updated{" "}
+              {new Date(stats.syncedOn).toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              })}
+            </p>
           </div>
         </div>
       </div>

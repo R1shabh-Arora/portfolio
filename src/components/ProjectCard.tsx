@@ -34,7 +34,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   title = "Terminal Project",
   description = "A hacker-inspired project with secure authentication and data visualization",
   longDescription = "Detailed write-up about the project, technical choices, and outcomes.",
-  image = "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&q=80",
+  image = "./covers/defence.svg",
   images = [],
   tags = ["React", "TypeScript", "Node.js"],
   role,

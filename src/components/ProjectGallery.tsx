@@ -68,7 +68,7 @@ const ProjectGallery: React.FC<ProjectGalleryProps> = ({ projects }) => {
   }, [projects, active]);
 
   return (
-    <div className="w-full py-20 px-4 md:px-8 bg-black" id="projects">
+    <div className="w-full pb-20 px-4 md:px-8 bg-black" id="projects">
       <motion.div
         className="max-w-7xl mx-auto"
         initial={{ opacity: 0 }}
@@ -76,30 +76,6 @@ const ProjectGallery: React.FC<ProjectGalleryProps> = ({ projects }) => {
         transition={{ duration: 0.8 }}
       >
         <div className="mb-8 md:mb-12">
-          <motion.h2
-            className="text-3xl md:text-4xl font-mono font-bold text-red-500 mb-4 inline-block relative"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            // keep heading accessible; size clamps for small screens via CSS below
-          >
-            <span className="relative z-10">&gt;_projects</span>
-
-            <motion.span
-              aria-hidden
-              className="absolute inset-0 bg-red-500 opacity-20 blur-sm pointer-events-none"
-              animate={{
-                opacity: [0.18, 0.28, 0.18],
-                scale: [1, 1.02, 1],
-              }}
-              transition={{
-                repeat: Infinity,
-                duration: 2,
-                repeatType: "reverse",
-              }}
-            />
-          </motion.h2>
-
           <p className="text-sm text-gray-400 max-w-2xl">
             A curated selection of security and software projects, concise,
             relevant, and production-minded.
@@ -188,11 +164,6 @@ const ProjectGallery: React.FC<ProjectGalleryProps> = ({ projects }) => {
 
       {/* Inline CSS helpers for mobile snapping, scroll behaviour and heading scaling */}
       <style>{`
-        /* Heading scales smoothly on very small screens */
-        #projects h2 {
-          font-size: clamp(1.25rem, 5.5vw, 1.875rem);
-        }
-
         /* Smooth scrolling for the carousel on mobile */
         .snap-x {
           -webkit-overflow-scrolling: touch;

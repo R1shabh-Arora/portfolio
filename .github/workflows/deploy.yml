@@ -5,6 +5,9 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    # Daily Hack The Box stats refresh, late enough to count the full UTC day
+    - cron: "37 22 * * *"
 
 # Allow Actions to push and write Pages content
 permissions:
@@ -91,6 +94,10 @@ jobs:
             sleep 5
           done
 
+      - name: Refresh Hack The Box stats
+        id: htb
+        run: node scripts/sync-htb.mjs
+
       - name: Build
         run: npm run build
 
@@ -98,6 +105,13 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Save refreshed Hack The Box stats
+        if: steps.htb.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+        run: |
+          git add src/data/htb.json
+          git commit -m "chore: sync HTB stats"
+          git push origin HEAD:main || echo "::warning::Could not save HTB stats; the next run will retry"
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

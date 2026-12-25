@@ -14,6 +14,7 @@ import FadeIn from "./FadeIn";
 import BlogFeed from "./BlogFeed";
 import Community from "./Community";
 import HackTheBox from "./HackTheBox";
+import Highlights from "./Highlights";
 import {
   BLOG_URL,
   GITHUB_URL,
@@ -41,13 +42,16 @@ const Home: React.FC = () => {
       {/* Hero Section */}
       <FadeIn direction="up" distance={28} delay={0} once={false}>
         <HeroSection
-          title="Rishabh Arora – Cyber Security Enthusiast"
+          title="Rishabh Arora – Offensive Security"
           subtitle="They don’t win. What this revealed is who they are: the top 1% of the 1%, the ones who play God without permission. I focus on exposing, securing, and holding malicious actors to account."
           introText={[
             " Hello friend,  I live with a hacker’s mindset,  question everything, act when others don’t, and keep pushing limits.",
           ]}
         />
       </FadeIn>
+
+      {/* Proof points */}
+      <Highlights />
 
       {/* Experience (timeline) */}
       <AnimatedSection
@@ -107,7 +111,7 @@ const Home: React.FC = () => {
                   tags: [
                     "Threat Analysis",
                     "TLS",
-                    "RFSA",
+                    "RSA",
                     "3D Printing",
                     "Fusion 360",
                     "Raspberry Pi",
@@ -129,7 +133,7 @@ const Home: React.FC = () => {
                   description: "Detection engineering lab: Splunk SIEM, Sysmon telemetry, and Kali-driven adversary simulation.",
                   longDescription:
                     "Built a home SOC environment to develop and validate detection engineering skills. Deployed Splunk as the SIEM with a Universal Forwarder ingesting Sysmon-instrumented Windows endpoint telemetry. Used a Kali Linux attack node to simulate adversary techniques (credential access, lateral movement, persistence) mapped to MITRE ATT&CK. Wrote SPL detection rules, tuned alert logic to reduce false positives, and documented coverage gaps with remediation notes. The lab replicates real SOC workflows: ingest, parse, correlate, detect, investigate. Used as a continuous test bed for new techniques and detection research.",
-                  image: "https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=800&q=80",
+                  image: "./covers/soc.svg",
                   tags: ["Splunk", "Sysmon", "Kali Linux", "SIEM", "MITRE ATT&CK", "Detection Engineering", "SPL", "Threat Hunting"],
                   role: "Detection Engineer",
                   date: "2025 – Present",
@@ -142,7 +146,7 @@ const Home: React.FC = () => {
                   description: "SVM-based Intrusion Detection System for Mobile Ad-hoc Networks",
                   longDescription:
                     "This project explores machine-learning based intrusion detection for Mobile Ad-hoc Networks (MANETs). I created NS3 simulations modelling dynamic MANET topologies and greyhole (selective packet-drop) attacks, then mapped simulation outputs to a practical IDS workflow using the UNSW-NB15 dataset. I built data preprocessing pipelines (one-hot encoding, min-max scaling), trained/support-vector-machine classifiers (RBF kernel), and automated per-feature impact analysis to quantify the trade-off between model complexity and detection accuracy. Results highlight a compact feature subset that preserves detection performance while reducing computational cost — a key outcome for resource-constrained MANET deployments (e.g., emergency comms, battlefield networks). The work includes full methodology, scripts for feature extraction/automation, hyperparameter tuning, evaluation (precision/recall/F1), and reproducible report artifacts.",
-                  image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1200&q=80",
+                  image: "./covers/manet.svg",
                   tags: ["NS3", "SVM", "C++", "Network Simulation", "Feature Engineering", "Python"],
                   role: "Network Simulation & Machine Learning",
                   date: "2024 - 2025",
@@ -190,7 +194,7 @@ const Home: React.FC = () => {
                   description: "Raspberry Pi–based packet capture and real-time traffic visualisation dashboard.",
                   longDescription:
                     "Developed a network traffic analyser deployed on a Raspberry Pi 3 to capture live packets and provide real-time analytics through a web dashboard. Built the capture pipeline using tshark (Wireshark CLI) for packet acquisition, a Python back-end for parsing and statistical analysis, and socket.io with Chart.js for dynamic visualisation. The tool highlights bandwidth usage, protocol distribution, and anomalous flows, making it suitable for security monitoring in constrained environments. I automated deployment with shell scripts, enabling rapid start-up and hands-free operation. This project strengthened my expertise in low-level networking, embedded security appliances, and presenting complex data in accessible visual formats.",
-                  image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80",
+                  image: "./covers/traffic.svg",
                   tags: ["Networking", "Raspberry Pi", "Python", "tshark", "Socket.io", "Chart.js", "Shell Scripting"],
                   role: "Developer — Network Monitoring Tool",
                   date: "2022",
@@ -243,7 +247,7 @@ const Home: React.FC = () => {
                   longDescription:
                     "Executed a full digital-forensics case simulation as part of university coursework, managing end-to-end evidence handling and reporting to legal standards. Responsibilities included secured acquisition and indexing of digital exhibits, meticulous contemporaneous note taking, and drafting an expert witness statement that summarises methods, limitations and reasoned opinions for non-technical stakeholders. The exercise prioritised chain of custody, reproducibility and clear communication — skills directly applicable to incident response, DFIR and legal liaison roles.",
                   image: "./Operation_Spoiler.png",
-                  tags: ["Digital Forensics", "Expert Witness", "Chain of Custody", "Evidence Handling", "DFIR", "Report Writing", "HxD", "Gidra"],
+                  tags: ["Digital Forensics", "Expert Witness", "Chain of Custody", "Evidence Handling", "DFIR", "Report Writing", "HxD", "Ghidra"],
                   role: "Forensic Analyst",
                   date: "2025",
                   ownership: "Individual",
@@ -268,7 +272,7 @@ const Home: React.FC = () => {
                   description: "Forensic investigation of a live malware infection using Volatility and reverse engineering techniques.",
                   longDescription:
                     "Analysed a malware sample (‘Jackal’) and infected memory dump as part of COMP6236 coursework. Using Volatility, I unpacked the malware in memory, extracted malicious strings and configuration, and identified persistence via Windows registry modifications and mutexes. Recovered and partially decoded 25+ C2 server IPs and paths encoded with Base64/XOR. Detected active network activity on TCP 9090 and NetBIOS/SMB ports, linking to backdoor functionality and potential lateral movement. Documented indicators of compromise (IOC), including User-Agent strings ('The Jackal v4.2001'), registry keys, and suspicious handles. Produced a forensic report covering methodology, evidence, decoded artefacts, and detection recommendations for IDS and SOC teams.",
-                  image: "https://media.istockphoto.com/id/1409661663/vector/computer-bug-icon-with-circuit.jpg?s=612x612&w=0&k=20&c=MOCdcUXHEI9jHV5qKWVZNGre97ofZRr5qGLugpcT6yQ=",
+                  image: "./covers/malware.svg",
                   tags: ["Malware Analysis", "Memory Forensics", "Volatility", "Reverse Engineering", "C2 Analysis", "Registry Forensics", "Incident Response"],
                   role: "Malware Analyst",
                   date: "2025",
@@ -351,8 +355,8 @@ const Home: React.FC = () => {
               <div className="md:w-1/2">
                 <div className="relative overflow-hidden rounded-md border border-red-600/30">
                   <img
-                    src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80"
-                    alt="Cybersecurity Network"
+                    src="./covers/defence.svg"
+                    alt="Layered rings of defence around a locked core"
                     className="w-full h-auto filter contrast-125 brightness-75 hover:brightness-100 transition-all duration-700"
                     loading="lazy"
                     decoding="async"
@@ -435,7 +439,7 @@ const Home: React.FC = () => {
                 repeatType: "reverse",
               }}
             >
-              Copyright © 2025 Rishabh Arora. All rights reserved.
+              Copyright © {new Date().getFullYear()} Rishabh Arora. All rights reserved.
             </motion.p>
 
             <div className="flex gap-6">

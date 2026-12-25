@@ -4,13 +4,15 @@ type CertItem = {
   id: string;
   name: string;
   issuer: string;
+  issued?: string;
   status?: "in-progress" | "planned";
 };
 
 const defaultCerts: CertItem[] = [
-  { id: "cert-cc", name: "Certified in Cybersecurity (CC)", issuer: "ISC²" },
-  { id: "cert-jpt", name: "Jr Penetration Tester", issuer: "TryHackMe" },
-  { id: "cert-sec+", name: "CompTIA Security+", issuer: "CompTIA" },
+  { id: "cert-cc", name: "Certified in Cybersecurity (CC)", issuer: "ISC2", issued: "Dec 2026" },
+  { id: "cert-jpt", name: "Jr Penetration Tester", issuer: "TryHackMe", issued: "Jul 2023" },
+  { id: "cert-sec+", name: "CompTIA Security+", issuer: "CompTIA", issued: "Dec 2026" },
+  { id: "cert-iso27001", name: "ISO/IEC 27001:2022 Information Security Management System", issuer: "Udemy", issued: "Sep 2025" },
   { id: "cert-cpts", name: "Certified Penetration Testing Specialist (CPTS)", issuer: "HTB Academy", status: "in-progress" },
   { id: "cert-oscp", name: "OSCP", issuer: "OffSec", status: "planned" },
 ];
@@ -161,9 +163,12 @@ const Education: React.FC<{ items?: EducationItem[] }> = ({ items = defaultItems
                   </div>
                 </div>
 
+                {cert.issued && (
+                  <span className="shrink-0 font-mono text-xs text-gray-400">{cert.issued}</span>
+                )}
                 {cert.status === "in-progress" && (
                   <span className="shrink-0 text-xs font-mono text-yellow-400 border border-yellow-400/30 rounded px-2 py-0.5">
-                    In Progress
+                    70%+ of path done
                   </span>
                 )}
                 {cert.status === "planned" && (

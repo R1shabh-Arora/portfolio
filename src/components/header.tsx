@@ -5,15 +5,15 @@ type NavItem = { id: string; label: string; href?: string; external?: boolean };
 
 const NAV: NavItem[] = [
   { id: "home", label: "Home" },
-  { id: "experience", label: "Work Experience" },
+  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
   { id: "education", label: "Education" },
   { id: "htb", label: "HTB" },
+  { id: "blog", label: "Blog" },
   { id: "community", label: "Community" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
-  { id: "blog", label: "Blog" },
 ];
 
 export default function Header() {
@@ -164,7 +164,7 @@ export default function Header() {
         role="banner"
         aria-label="Primary"
       >
-        <div className="max-w-6xl mx-auto px-4 md:px-6 flex items-center justify-between h-14">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between h-14">
           {/* Branding - clickable to top */}
           <div className="flex flex-col">
             <a
@@ -174,7 +174,7 @@ export default function Header() {
             >
               Rishabh Arora
             </a>
-            <span className="text-xs text-gray-400">
+            <span className="whitespace-nowrap text-xs text-gray-400 lg:hidden xl:block">
               MEng Computer Science with Cyber Security
             </span>
           </div>
@@ -182,7 +182,7 @@ export default function Header() {
           {/* Desktop nav */}
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-6 text-sm"
+            className="hidden lg:flex items-center gap-1 text-sm"
           >
             {NAV.map((item) => {
               const isActive = !item.external && active === item.id;
@@ -206,7 +206,7 @@ export default function Header() {
           </nav>
 
           {/* Mobile nav (hamburger) */}
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <button
               ref={btnRef}
               aria-controls="mobile-menu"
