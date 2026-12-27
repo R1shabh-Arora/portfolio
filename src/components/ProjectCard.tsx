@@ -21,6 +21,7 @@ export interface ProjectCardProps {
   role?: string;
   date?: string;
   links?: ProjectLink[]; // GitHub, demo, report
+  caseStudyUrl?: string; // full write-up page, if there is one
   onClick?: () => void;
   ownership?: "Individual" | "Group";
 }
@@ -42,6 +43,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   role,
   date,
   links = [],
+  caseStudyUrl,
   onClick = () => console.log("Project clicked"),
   ownership = "Individual",
 }) => {
@@ -180,7 +182,20 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               </motion.span>
             </div>
 
-            <div className="text-xs text-zinc-500 italic">Click to open</div>
+            {caseStudyUrl ? (
+              // Stop the card's own click/Enter handlers from opening the modal
+              <a
+                href={caseStudyUrl}
+                aria-label={`Read the ${title.replace(/_/g, " ")} write-up`}
+                className="text-xs text-red-400 underline underline-offset-4 hover:text-red-300"
+                onClick={(e) => e.stopPropagation()}
+                onKeyDown={(e) => e.stopPropagation()}
+              >
+                Read write-up
+              </a>
+            ) : (
+              <div className="text-xs text-zinc-500 italic">Click to open</div>
+            )}
           </div>
         </Card>
       </motion.div>
@@ -275,8 +290,16 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                     </ul>
                   </div>
 
-                  {links.length > 0 && (
+                  {(caseStudyUrl || links.length > 0) && (
                     <div className="mt-6 flex flex-wrap gap-3">
+                      {caseStudyUrl && (
+                        <a
+                          href={caseStudyUrl}
+                          className="px-3 py-2 rounded border border-red-600/30 text-red-300 text-sm hover:bg-red-600/10 transition"
+                        >
+                          Read write-up
+                        </a>
+                      )}
                       {links.map((l, i) => (
                         <a
                           key={i}

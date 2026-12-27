@@ -15,6 +15,7 @@ import BlogFeed from "./BlogFeed";
 import Community from "./Community";
 import HackTheBox from "./HackTheBox";
 import Highlights from "./Highlights";
+import { caseStudyPath } from "@/data/caseStudies";
 import {
   BLOG_URL,
   GITHUB_URL,
@@ -132,6 +133,7 @@ const Home: React.FC = () => {
                 {
                   id: "12",
                   title: "SOC_Home_Lab",
+                  caseStudyUrl: caseStudyPath("soc-home-lab"),
                   description: "Detection engineering lab: Splunk SIEM, Sysmon telemetry, and Kali-driven adversary simulation.",
                   longDescription:
                     "Built a home SOC environment to develop and validate detection engineering skills. Deployed Splunk as the SIEM with a Universal Forwarder ingesting Sysmon-instrumented Windows endpoint telemetry. Used a Kali Linux attack node to simulate adversary techniques (credential access, lateral movement, persistence) mapped to MITRE ATT&CK. Wrote SPL detection rules, tuned alert logic to reduce false positives, and documented coverage gaps with remediation notes. The lab replicates real SOC workflows: ingest, parse, correlate, detect, investigate. Used as a continuous test bed for new techniques and detection research.",
@@ -147,9 +149,10 @@ const Home: React.FC = () => {
                 {
                   id: "2",
                   title: "MANET_IDS",
+                  caseStudyUrl: caseStudyPath("manet-ids"),
                   description: "SVM-based Intrusion Detection System for Mobile Ad-hoc Networks",
                   longDescription:
-                    "This project explores machine-learning based intrusion detection for Mobile Ad-hoc Networks (MANETs). I created NS3 simulations modelling dynamic MANET topologies and greyhole (selective packet-drop) attacks, then mapped simulation outputs to a practical IDS workflow using the UNSW-NB15 dataset. I built data preprocessing pipelines (one-hot encoding, min-max scaling), trained/support-vector-machine classifiers (RBF kernel), and automated per-feature impact analysis to quantify the trade-off between model complexity and detection accuracy. Results highlight a compact feature subset that preserves detection performance while reducing computational cost — a key outcome for resource-constrained MANET deployments (e.g., emergency comms, battlefield networks). The work includes full methodology, scripts for feature extraction/automation, hyperparameter tuning, evaluation (precision/recall/F1), and reproducible report artifacts.",
+                    "This project explores machine-learning based intrusion detection for Mobile Ad-hoc Networks (MANETs). I created NS3 simulations modelling dynamic MANET topologies and greyhole (selective packet-drop) attacks, then mapped simulation outputs to a practical IDS workflow using the UNSW-NB15 dataset. I built data preprocessing pipelines (one-hot encoding, min-max scaling), trained/support-vector-machine classifiers (RBF kernel), and automated per-feature impact analysis to quantify the trade-off between model complexity and detection accuracy. Removing single features changed the F1 score by less than 0.01, but overall accuracy was low, so the write-up covers what I would change. The work includes full methodology, scripts for feature extraction/automation, hyperparameter tuning, evaluation (precision/recall/F1), and reproducible report artifacts.",
                   image: "./covers/manet.svg",
                   imageAlt:
                     "Diagram of a mobile ad-hoc network with one malicious node flagged in red",
@@ -216,6 +219,7 @@ const Home: React.FC = () => {
                 {
                   id: "6",
                   title: "PicoBadUSB",
+                  caseStudyUrl: caseStudyPath("picobadusb"),
                   description: "Custom Raspberry Pi Pico BadUSB device demonstrating HID attack techniques for security awareness.",
                   longDescription:
                     "Engineered a BadUSB device using the Raspberry Pi Pico and CircuitPython to emulate keyboard input and execute scripted payloads automatically when connected to a host machine. This project replicated 'Rubber Ducky' style USB attacks to highlight the risks of malicious HID devices in penetration testing and red-team scenarios. I created payloads (including a playful 'Windows Chaos' demo) and tested execution of automated keystrokes, application launches, and command sequences. While designed responsibly as a proof-of-concept, the project underscores the importance of endpoint hardening, user awareness, and USB security controls. The implementation deepened my knowledge of hardware exploitation, embedded development, and ethical hacking practices.",
