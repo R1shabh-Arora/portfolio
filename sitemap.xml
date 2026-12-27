@@ -21,4 +21,13 @@
       <image:loc>https://portfolio.rishabh.uk/PicoPong.png</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://portfolio.rishabh.uk/projects/manet-ids/</loc>
+  </url>
+  <url>
+    <loc>https://portfolio.rishabh.uk/projects/soc-home-lab/</loc>
+  </url>
+  <url>
+    <loc>https://portfolio.rishabh.uk/projects/picobadusb/</loc>
+  </url>
 </urlset>
